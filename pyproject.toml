@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "masktrace"
-version = "1.0.0"
+version = "1.0.1"
 description = "Authorized identity exposure correlation toolkit for Red Team reconnaissance using imported or synthetic data."
 readme = "README.md"
 requires-python = ">=3.10"
