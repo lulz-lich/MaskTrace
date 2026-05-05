@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "category": {
+      "default": "unknown",
+      "title": "Category",
+      "type": "string"
+    },
+    "risk_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Risk Note"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Technology",
+  "type": "object"
+}

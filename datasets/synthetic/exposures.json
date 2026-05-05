@@ -1,0 +1,33 @@
+[
+  {
+    "id": "exp-001",
+    "identity_ref": "id-alex-chen",
+    "repository_ref": "identity-playbook-demo",
+    "kind": "maintainer-reference",
+    "value": "Maintainer alias appears in synthetic repository metadata.",
+    "source": "synthetic-import",
+    "severity": "low",
+    "note": "Used to demonstrate identity-to-repository graph linkage."
+  },
+  {
+    "id": "exp-002",
+    "identity_ref": "id-maya-patel",
+    "repository_ref": "identity-playbook-demo",
+    "kind": "role-inference",
+    "value": "Department plus contributor naming implies security ownership in demo data.",
+    "source": "synthetic-import",
+    "severity": "medium",
+    "note": "Synthetic example of why predictable identity metadata may matter."
+  },
+  {
+    "id": "exp-003",
+    "identity_ref": "id-jordan-kim",
+    "repository_ref": "finance-dashboard-demo",
+    "kind": "department-reference",
+    "value": "Repository naming and department both reference finance.",
+    "source": "synthetic-import",
+    "severity": "low",
+    "note": "Training example for reducing unnecessary public business context."
+  }
+]
+

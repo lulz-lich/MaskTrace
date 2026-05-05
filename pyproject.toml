@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "masktrace"
+version = "1.0.0"
+description = "Authorized identity exposure correlation toolkit for Red Team reconnaissance using imported or synthetic data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MaskTrace Contributors" }]
+keywords = ["osint", "red-team", "identity", "exposure", "reconnaissance", "security"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = [
+  "jinja2>=3.1",
+  "pydantic>=2.6",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+graph = ["networkx>=3.2"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+masktrace = "masktrace.cli.app:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["masktrace"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"datasets/synthetic" = "datasets/synthetic"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

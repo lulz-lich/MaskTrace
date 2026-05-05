@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaskTrace Operator Brief</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b0d;
+      --panel: #0d1416;
+      --panel-2: #111b1e;
+      --ink: #e8fff8;
+      --muted: #8ca3a0;
+      --line: #244144;
+      --grid: rgba(87, 255, 194, 0.08);
+      --green: #57ffc2;
+      --cyan: #53d5ff;
+      --amber: #ffcc66;
+      --red: #ff5f73;
+      --blue: #8ab4ff;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.025),
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      mix-blend-mode: screen;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      background: rgba(13, 20, 22, 0.92);
+      box-shadow: 0 0 24px rgba(87, 255, 194, 0.08);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin-bottom: 14px;
+      color: var(--green);
+      font-size: 20px;
+      font-family: Consolas, "Courier New", monospace;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    p, li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    section {
+      margin-top: 24px;
+    }
+    .terminal {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(13, 20, 22, 0.94);
+      overflow: hidden;
+    }
+    .terminal-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #0a1012;
+      color: var(--muted);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(87, 255, 194, 0.7);
+    }
+    .dot.amber { background: var(--amber); box-shadow: 0 0 10px rgba(255, 204, 102, 0.65); }
+    .dot.red { background: var(--red); box-shadow: 0 0 10px rgba(255, 95, 115, 0.65); }
+    .terminal-body {
+      padding: 16px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      border: 1px solid rgba(87, 255, 194, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      color: var(--green);
+      background: rgba(87, 255, 194, 0.08);
+      font-family: Consolas, "Courier New", monospace;
+      white-space: nowrap;
+    }
+    .notice {
+      margin-top: 14px;
+      border-left: 3px solid var(--amber);
+      padding: 12px 14px;
+      background: rgba(255, 204, 102, 0.08);
+      color: #f4dec0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      min-height: 108px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(17, 27, 30, 0.95), rgba(9, 15, 17, 0.95));
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      text-transform: uppercase;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1;
+    }
+    .metric small {
+      display: block;
+      margin-top: 8px;
+      color: var(--green);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 16px;
+    }
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+    .row, .finding {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px;
+      background: rgba(13, 20, 22, 0.94);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .row code {
+      overflow-wrap: anywhere;
+    }
+    .finding {
+      margin-bottom: 12px;
+    }
+    .finding-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .severity, code {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cyan);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    .severity.high { color: var(--red); border-color: rgba(255, 95, 115, 0.5); }
+    .severity.medium { color: var(--amber); border-color: rgba(255, 204, 102, 0.5); }
+    .severity.low { color: var(--blue); border-color: rgba(138, 180, 255, 0.5); }
+    .severity.info { color: var(--muted); }
+    .bar {
+      height: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: var(--value);
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(87, 255, 194, 0.45);
+    }
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      header, .cols {
+        grid-template-columns: 1fr;
+      }
+      header {
+        align-items: start;
+      }
+      .status {
+        width: fit-content;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">masktrace // authorized recon console</p>
+        <h1>Identity Exposure Map</h1>
+        <p>Generated {{ result.generated_at.isoformat() }} from imported or synthetic assessment data.</p>
+      </div>
+      <div class="status">posture={{ exposure_posture }}</div>
+    </header>
+
+    <section class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot amber"></span><span class="dot"></span>
+        operator-brief.sh
+      </div>
+      <div class="terminal-body">
+        <p class="notice">
+          Authorized assessment output only. Do not use for doxxing, scraping,
+          unauthorized targeting, or collection against private individuals.
+        </p>
+        <div class="grid" aria-label="Mission telemetry">
+          <div class="metric"><span>identities</span><strong>{{ result.identities | length }}</strong><small>normalized imports</small></div>
+          <div class="metric"><span>repositories</span><strong>{{ result.repositories | length }}</strong><small>local references</small></div>
+          <div class="metric"><span>findings</span><strong>{{ result.findings | length }}</strong><small>correlation signals</small></div>
+          <div class="metric"><span>graph</span><strong>{{ result.graph.nodes | length }}/{{ result.graph.edges | length }}</strong><small>nodes / edges</small></div>
+          <div class="metric"><span>density</span><strong>{{ graph_density }}</strong><small>relationship load</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div class="terminal">
+        <div class="terminal-bar">severity.matrix</div>
+        <div class="terminal-body list">
+          {% for severity, count in severity_counts.items() %}
+          <div class="row">
+            <span class="severity {{ severity }}">{{ severity }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-bar">technology.surface</div>
+        <div class="terminal-body list">
+          {% if top_technologies %}
+          {% for technology, count in top_technologies %}
+          <div class="row">
+            <code>{{ technology }}</code>
+            <div class="bar" aria-label="{{ technology }} count {{ count }}" style="width: 140px; --value: {{ [count * 35, 100] | min }}%;"><span></span></div>
+          </div>
+          {% endfor %}
+          {% else %}
+          <p>No technology references were imported.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal">
+      <div class="terminal-bar">naming-pattern.intel</div>
+      <div class="terminal-body list">
+        {% if result.naming_patterns %}
+        {% for pattern, ids in result.naming_patterns.items() %}
+        <div class="row">
+          <code>{{ pattern }}</code>
+          <span>{{ ids | length }} match(es): {{ ids | join(", ") }}</span>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>No reusable naming patterns were detected.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section>
+      <h2>findings.stream</h2>
+      {% if result.findings %}
+      {% for finding in result.findings %}
+      <article class="finding">
+        <div class="finding-meta">
+          <code>{{ finding.id }}</code>
+          <span class="severity {{ finding.severity }}">{{ finding.severity }}</span>
+          <code>score={{ finding.risk_score }}</code>
+          <code>conf={{ "%.2f"|format(finding.confidence) }}</code>
+          <code>{{ finding.finding_type }}</code>
+          {% if finding.identity_id %}<code>identity:{{ finding.identity_id }}</code>{% endif %}
+          {% if finding.repository %}<code>repo:{{ finding.repository }}</code>{% endif %}
+          {% for tag in finding.tags %}<code>#{{ tag }}</code>{% endfor %}
+        </div>
+        <h3>{{ finding.title }}</h3>
+        <p><strong>Evidence:</strong> {{ finding.evidence | join("; ") }}</p>
+        <p><strong>Recommendation:</strong> {{ finding.recommendation }}</p>
+      </article>
+      {% endfor %}
+      {% else %}
+      <div class="finding">
+        <h3>No findings generated</h3>
+        <p>The imported dataset did not produce correlation findings.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <footer>
+      graph.json contains {{ result.graph.nodes | length }} nodes and {{ result.graph.edges | length }} edges for authorized downstream analysis.
+    </footer>
+  </main>
+</body>
+</html>

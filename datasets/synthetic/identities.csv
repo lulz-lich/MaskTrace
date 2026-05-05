@@ -1,0 +1,7 @@
+id,full_name,email,username,department,profiles
+id-alex-chen,Alex Chen,alex.chen@example.test,alex.chen,platform,github:alex-chen|linkedin:alexchen-demo
+id-maya-patel,Maya Patel,mpatel@example.test,mpatel,security,github:maya-patel-demo
+id-sam-rivera,Sam Rivera,sam.rivera@example.test,sam.rivera,engineering,github:sam-rivera-demo
+id-jordan-kim,Jordan Kim,jkim@example.test,jkim,finance,github:jordan-kim-demo
+id-riley-stone,Riley Stone,riley.stone@example.test,riley.stone,security,github:riley-stone-demo
+

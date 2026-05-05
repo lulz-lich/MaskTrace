@@ -1,0 +1,28 @@
+[
+  {
+    "name": "python",
+    "category": "language",
+    "risk_note": "Public Python project metadata can reveal package conventions and automation patterns."
+  },
+  {
+    "name": "github-actions",
+    "category": "ci",
+    "risk_note": "CI workflow names can expose deployment process assumptions during authorized reviews."
+  },
+  {
+    "name": "terraform",
+    "category": "infrastructure",
+    "risk_note": "Infrastructure-as-code references can help prioritize defensive configuration review."
+  },
+  {
+    "name": "nodejs",
+    "category": "runtime",
+    "risk_note": "Runtime hints can guide dependency and secret scanning validation."
+  },
+  {
+    "name": "postgresql",
+    "category": "database",
+    "risk_note": "Database technology hints should be reviewed for unnecessary environment disclosure."
+  }
+]
+

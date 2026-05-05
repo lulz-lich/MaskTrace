@@ -1,0 +1,81 @@
+# MaskTrace Operator Brief
+
+```text
+MASKTRACE // AUTHORIZED IDENTITY EXPOSURE MAP
+posture={{ exposure_posture }} graph_density={{ graph_density }}
+generated={{ result.generated_at.isoformat() }}
+```
+
+## Authorized Use Notice
+
+This report is produced from imported or synthetic data for authorized assessment
+work. It must not be used for doxxing, unauthorized targeting, scraping, or
+collection against private individuals.
+
+## Mission Telemetry
+
+| Signal | Value |
+| --- | ---: |
+| Identities | {{ result.identities | length }} |
+| Repositories | {{ result.repositories | length }} |
+| Technologies | {{ result.technologies | length }} |
+| Imported exposure references | {{ result.exposures | length }} |
+| Graph nodes | {{ result.graph.nodes | length }} |
+| Graph edges | {{ result.graph.edges | length }} |
+| Graph density | {{ graph_density }} |
+
+## Finding Severity
+
+| Severity | Count |
+| --- | ---: |
+| High | {{ severity_counts.high }} |
+| Medium | {{ severity_counts.medium }} |
+| Low | {{ severity_counts.low }} |
+| Info | {{ severity_counts.info }} |
+
+## Naming Pattern Intel
+
+{% if result.naming_patterns %}
+{% for pattern, ids in result.naming_patterns.items() %}
+- `{{ pattern }}`: {{ ids | length }} match(es): {{ ids | join(", ") }}
+{% endfor %}
+{% else %}
+No reusable naming patterns were detected.
+{% endif %}
+
+## Technology Surface
+
+{% if top_technologies %}
+{% for technology, count in top_technologies %}
+- `{{ technology }}` appears in {{ count }} repository import(s).
+{% endfor %}
+{% else %}
+No technology references were imported.
+{% endif %}
+
+## Findings
+
+{% if result.findings %}
+{% for finding in result.findings %}
+### [{{ finding.severity | upper }}] {{ finding.title }}
+
+- ID: `{{ finding.id }}`
+- Type: `{{ finding.finding_type }}`
+- Risk score: `{{ finding.risk_score }}/100`
+- Confidence: `{{ "%.2f"|format(finding.confidence) }}`
+{% if finding.tags %}- Tags: {{ finding.tags | map("string") | join(", ") }}{% endif %}
+{% if finding.identity_id %}- Identity: `{{ finding.identity_id }}`{% endif %}
+{% if finding.repository %}- Repository: `{{ finding.repository }}`{% endif %}
+- Evidence: {{ finding.evidence | join("; ") }}
+- Recommendation: {{ finding.recommendation }}
+
+{% endfor %}
+{% else %}
+No findings were generated from the imported dataset.
+{% endif %}
+
+## Graph Export
+
+The companion `graph.json` and `graph.dot` files contain the complete identity
+exposure graph for authorized downstream analysis. `summary.json`,
+`findings.json`, and `findings.csv` are generated for pipeline consumption.

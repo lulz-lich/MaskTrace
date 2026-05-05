@@ -1,0 +1,19 @@
+[
+  {
+    "name": "identity-playbook-demo",
+    "owner": "example-corp",
+    "description": "Synthetic onboarding automation repository for tabletop training.",
+    "technologies": ["python", "github-actions", "terraform"],
+    "contributors": ["alex.chen", "mpatel", "sam-rivera-demo"],
+    "references": ["onboarding", "iam"]
+  },
+  {
+    "name": "finance-dashboard-demo",
+    "owner": "example-corp",
+    "description": "Synthetic business reporting project with demo owners.",
+    "technologies": ["nodejs", "postgresql"],
+    "contributors": ["jkim", "riley.stone"],
+    "references": ["finance", "dashboard"]
+  }
+]
+
